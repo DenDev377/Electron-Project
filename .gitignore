@@ -31,4 +31,10 @@ src/assets/database/SQLite.db
 # Ignore all files in dist-electron folder
 dist-electron/*
 output/*
+final-app-build/
+
+# Employee data & Excel files
+daftar_pegawai*
 daftar_pegawai_*.xlsx
+*.xlsx
+*.xls
