@@ -450,9 +450,10 @@ ipcMain.handle('doc:generateKGB', async (_, id: number, tanggalSuratOverride?: s
 // ─── BrowserWindow ────────────────────────────────────────────────────────────
 
 function createWindow(): void {
-  const iconIco = path.join(app.getAppPath(), isDev ? 'public' : 'dist', 'icon.ico');
-  const iconPng = path.join(app.getAppPath(), 'public', 'LOGO-BIN.png');
-  const iconPath = iconIco;
+  const assetDir = isDev ? 'public' : 'dist';
+  const iconIco = path.join(app.getAppPath(), assetDir, 'icon.ico');
+  const iconPng = path.join(app.getAppPath(), assetDir, 'app-icon.png');
+  const iconPath = process.platform === 'win32' && fs.existsSync(iconIco) ? iconIco : iconPng;
 
   const win = new BrowserWindow({
     width: 1280,
@@ -469,8 +470,8 @@ function createWindow(): void {
     },
   });
 
-  // Set icon via PNG (ICO format tidak kompatibel dengan win.setIcon pada semua platform)
-  if (fs.existsSync(iconPng)) {
+  // Pada non-Windows (Linux/macOS), gunakan PNG resolusi tinggi
+  if (process.platform !== 'win32' && fs.existsSync(iconPng)) {
     win.setIcon(iconPng);
   }
 

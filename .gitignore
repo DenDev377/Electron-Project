@@ -27,14 +27,37 @@ dist-ssr
 .env.example
 .env.test
 .env.test.local
-src/assets/database/SQLite.db
-# Ignore all files in dist-electron folder
-dist-electron/*
-output/*
-final-app-build/
+.env.*.local
 
-# Employee data & Excel files
+# Database & WAL/SHM files (berisi data kepegawaian sensitif)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+src/assets/database/SQLite.db*
+
+# Build outputs & Electron installers
+dist/
+dist-electron/
+dist-app/
+dist-final/
+final-app-build/
+*.exe
+*.blockmap
+*.asar
+output/
+
+# Local agent/tool config
+.kilo/
+
+# Employee data & Excel/CSV files
 daftar_pegawai*
 daftar_pegawai_*.xlsx
 *.xlsx
 *.xls
+*.csv
+
+# Generated Word documents (kecuali template kosong resmi)
+*.docx
+!templates/kgb-template.docx
